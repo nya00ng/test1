@@ -1,0 +1,224 @@
+/* 전체 화면 기본 스타일입니다. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #eef2f7;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+}
+
+/* 앱을 화면 가운데에 보기 좋게 배치합니다. */
+.app {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  color: #111827;
+  text-align: center;
+  font-size: 32px;
+}
+
+h2 {
+  margin: 0 0 20px;
+  color: #111827;
+  font-size: 20px;
+}
+
+/* 입력 폼과 상품 목록을 관리자 페이지 카드처럼 보여줍니다. */
+.form-section,
+.list-section {
+  margin-bottom: 24px;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* 입력 항목을 2열 그리드로 정리합니다. */
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+/* 상품 추가 버튼과 수정 저장 버튼입니다. */
+.add-button {
+  grid-column: 1 / -1;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 상품이 없을 때 보여주는 안내 문구입니다. */
+.empty-message {
+  margin: 0;
+  padding: 28px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #64748b;
+  text-align: center;
+}
+
+/* 등록된 상품 목록을 카드형 테이블 느낌으로 정리합니다. */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: #f9fafb;
+}
+
+.product-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #111827;
+  font-size: 17px;
+}
+
+.product-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.product-info span {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background-color: #eef2ff;
+  color: #3730a3;
+  font-size: 13px;
+}
+
+/* 상품 정보를 입력 폼으로 불러오는 버튼입니다. */
+.edit-button,
+.delete-button {
+  padding: 8px 11px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.edit-button {
+  background-color: #0f766e;
+}
+
+.edit-button:hover {
+  background-color: #0d5f59;
+}
+
+/* 상품을 목록에서 삭제하는 버튼입니다. */
+.delete-button {
+  background-color: #ef4444;
+}
+
+.delete-button:hover {
+  background-color: #dc2626;
+}
+
+/* 모바일 화면에서는 입력 폼과 상품 목록을 세로로 정렬합니다. */
+@media (max-width: 640px) {
+  .app {
+    padding: 28px 14px;
+  }
+
+  h1 {
+    margin-bottom: 24px;
+    font-size: 26px;
+  }
+
+  .form-section,
+  .list-section {
+    padding: 20px;
+  }
+
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+
+  .product-item {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .product-info {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    white-space: normal;
+  }
+
+  .edit-button,
+  .delete-button {
+    flex: 1;
+  }
+}
