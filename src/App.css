@@ -80,6 +80,46 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
 }
 
+/* 입력값에 문제가 있을 때 표시하는 스타일입니다. */
+.input-error {
+  border-color: #ef4444;
+  background-color: #fff7f7;
+}
+
+.input-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+.error-message {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.app-error-message {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.app-error-message button {
+  border: none;
+  background: none;
+  color: #991b1b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 /* 상품 추가 버튼과 수정 저장 버튼입니다. */
 .add-button {
   grid-column: 1 / -1;
@@ -106,6 +146,30 @@ select:focus {
   background-color: #f8fafc;
   color: #64748b;
   text-align: center;
+}
+
+.product-filter {
+  margin-bottom: 16px;
+}
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-count {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 /* 등록된 상품 목록을 카드형 테이블 느낌으로 정리합니다. */
@@ -203,6 +267,10 @@ select:focus {
   }
 
   .product-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls {
     grid-template-columns: 1fr;
   }
 
